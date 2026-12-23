@@ -561,37 +561,34 @@
         </svg>`
       },
       {
-        id: 'silkscreen-dtf',
-        title: 'Silkscreen, DTF & Custom Caps',
-        category: 'Print & Embroidery',
-        tag: 'PRODUCTION',
+        id: 'jicts-sublimation-set',
+        title: 'JICTS Organization — Full Sublimation Jersey Set',
+        category: 'Sublimation & Apparel',
+        tag: 'APPAREL · 3-STAGE',
         isVideo: false,
-        summary: 'Hands-on color separation, halftone screening, DTF gang-sheet optimization, and embroidered patches/caps engineered to stay crisp wash after wash.',
-        tools: 'Photoshop Halftones, Silkscreen Press, DTF & Embroidery Machines',
-        deliverables: 'Separated Films, DTF Transfers, Embroidered Final Output',
-        svg: `<svg viewBox="0 0 400 220" class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-          <rect width="400" height="220" fill="#141414"/>
-          <rect x="85" y="45" width="105" height="130" rx="6" fill="#202020" stroke="#404040" stroke-width="2"/>
-          <circle cx="137" cy="110" r="30" fill="#ff5c2b" opacity="0.9"/>
-          <rect x="210" y="45" width="105" height="130" rx="6" fill="#202020" stroke="#ff5c2b" stroke-width="2"/>
-          <circle cx="262" cy="110" r="24" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 3"/>
-        </svg>`
+        images: [
+          { src: 'jicts-1-psd.jpg', label: 'Photoshop Layout' },
+          { src: 'jicts-2-mockup.jpg', label: '3D Studio Mockup' },
+          { src: 'jicts-3-finished.jpg', label: 'Finished Product' }
+        ],
+        summary: 'Complete full sublimation production set for the JICTS student organization—showing the layered Photoshop cut-and-sew file, front-and-back 3D studio mockup, and the actual sewn jerseys delivered on mannequins.',
+        tools: 'Adobe Photoshop, Pattern Templates, Large-Format Sublimation',
+        deliverables: 'PSD Production Layout, 3D Mockup, Finished Sublimation Jerseys'
       },
       {
-        id: 'brand-streetwear',
-        title: 'Streetwear Identity & Commercial Layouts',
-        category: 'Brand & Layout',
-        tag: 'BRANDING',
+        id: 'mangingisda-sublimation-set',
+        title: 'Samahan ng Mangingisda — Custom Sublimation Tee Set',
+        category: 'Sublimation & Apparel',
+        tag: 'APPAREL · 3-STAGE',
         isVideo: false,
-        summary: 'Bold logos, Blackletter/brush typography, merchandise graphics, and large-format tarpaulins built for maximum legibility both on screens and across busy streets.',
-        tools: 'Adobe Photoshop, Typography Systems, Print Prepress',
-        deliverables: 'Logo Packs, Apparel Graphics, Tarpaulin & Social Layouts',
-        svg: `<svg viewBox="0 0 400 220" class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-          <rect width="400" height="220" fill="#141414"/>
-          <text x="200" y="105" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="38" font-weight="700" letter-spacing="6">RUROK</text>
-          <rect x="120" y="122" width="160" height="4" fill="#ff5c2b"/>
-          <text x="200" y="148" text-anchor="middle" fill="#a3a3a3" font-family="Inter, sans-serif" font-size="11" letter-spacing="4">STREETWEAR &amp; PRINT</text>
-        </svg>`
+        images: [
+          { src: 'mangingisda-1-psd.jpg', label: 'Photoshop Layout' },
+          { src: 'mangingisda-2-mockup.jpg', label: '3D Studio Mockup' },
+          { src: 'mangingisda-3-finished.jpg', label: 'Finished Product' }
+        ],
+        summary: 'Custom community apparel set for San Pedro Mangingisda (Wawa II - Aplaya)—from layered Photoshop panel setup and custom illustration through 3D studio mockup approval and final printed production.',
+        tools: 'Adobe Photoshop, Illustration Compositing, Full Sublimation',
+        deliverables: 'PSD Production Layout, 3D Mockup, Finished Sublimation T-Shirts'
       },
       {
         id: 'youtube-shorts',
@@ -702,19 +699,37 @@
       projectGrid.innerHTML = filteredProjects.map((p, idx) => `
         <article class="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card transition hover:-translate-y-1 hover:border-neutral-600 hover:bg-cardHover" data-index="${idx}">
           <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-studio">
-             ${p.youtubeId
-               ? `<img src="https://img.youtube.com/vi/${p.youtubeId}/hqdefault.jpg" alt="${p.title}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                  <div class="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/10">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-accent/90 shadow-lg">
-                      <svg class="ml-0.5 h-5 w-5 text-studio" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                    </div>
-                  </div>`
-               : p.svg
-             }
-             <span class="absolute left-3 top-3 rounded-full border border-line bg-studio/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-300">
-               ${p.tag}
-             </span>
-           </div>
+            ${p.youtubeId
+              ? `<img src="https://img.youtube.com/vi/${p.youtubeId}/hqdefault.jpg" alt="${p.title}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                 <div class="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/10">
+                   <div class="flex h-12 w-12 items-center justify-center rounded-full bg-accent/90 shadow-lg">
+                     <svg class="ml-0.5 h-5 w-5 text-studio" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                   </div>
+                 </div>`
+              : p.images && p.images.length
+                ? `<img id="card-img-${p.id}" src="${p.images[0].src}" alt="${p.title}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                   <span id="card-label-${p.id}" class="absolute right-3 top-3 rounded-full border border-line bg-studio/85 px-2.5 py-1 text-[10px] font-medium text-neutral-200 backdrop-blur-sm">
+                     ${p.images[0].label}
+                   </span>
+                   <div class="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-black/60 px-3 py-1.5 backdrop-blur-sm" onclick="event.stopPropagation()">
+                     ${p.images.map((img, i) => `
+                       <button
+                         type="button"
+                         title="${img.label}"
+                         aria-label="${img.label}"
+                         data-card-dot="${p.id}"
+                         onmouseenter="switchCardImage('${p.id}', ${i})"
+                         onclick="switchCardImage('${p.id}', ${i})"
+                         class="h-2.5 w-2.5 rounded-full transition ${i === 0 ? 'scale-110 bg-accent' : 'bg-white/40 hover:bg-white'}">
+                       </button>
+                     `).join('')}
+                   </div>`
+                : p.svg
+            }
+            <span class="absolute left-3 top-3 rounded-full border border-line bg-studio/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-300">
+              ${p.tag}
+            </span>
+          </div>
           <div class="flex flex-1 flex-col p-5">
             <span class="text-[10px] font-semibold uppercase tracking-widest text-accent">${p.category}</span>
             <h3 class="mt-1.5 font-display text-lg font-bold text-white transition group-hover:text-accent">${p.title}</h3>
@@ -741,26 +756,46 @@
       document.getElementById('modalDeliverables').textContent = p.deliverables;
 
       const visual = document.getElementById('modalVisual');
-        if (p.youtubeId) {
-         visual.innerHTML = `
-           <div class="aspect-[16/9] w-full overflow-hidden rounded-xl border border-line bg-black">
-             <iframe
-               class="h-full w-full"
-               src="https://www.youtube.com/embed/${p.youtubeId}?rel=0"
-               title="${p.title}"
-               frameborder="0"
-               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-               allowfullscreen>
-             </iframe>
-           </div>
-         `;
-       } else {
-         visual.innerHTML = `
-           <div class="aspect-[16/9] w-full overflow-hidden rounded-xl border border-line bg-card">${p.svg}</div>
-           ${p.isVideo ? `<p class="mt-3 text-xs text-muted">Tip: ${p.videoHint}</p>` : ''}
-         `;
-       }
-
+      if (p.youtubeId) {
+        visual.innerHTML = `
+          <div class="aspect-[16/9] w-full overflow-hidden rounded-xl border border-line bg-black">
+            <iframe
+              class="h-full w-full"
+              src="https://www.youtube.com/embed/${p.youtubeId}?rel=0"
+              title="${p.title}"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        `;
+      } else if (p.images && p.images.length) {
+        visual.innerHTML = `
+          <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-line bg-black">
+            <img id="modal-img-active" src="${p.images[0].src}" alt="${p.title}" class="h-full w-full object-contain bg-studio" />
+            <span id="modal-img-label" class="absolute right-3 top-3 rounded-full border border-line bg-studio/90 px-3 py-1 text-xs font-medium text-neutral-200">
+              ${p.images[0].label}
+            </span>
+            <div class="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2.5 rounded-full border border-white/15 bg-black/70 px-3.5 py-2 backdrop-blur-sm">
+              ${p.images.map((img, i) => `
+                <button
+                  type="button"
+                  title="${img.label}"
+                  aria-label="${img.label}"
+                  data-modal-dot="true"
+                  onclick="switchModalImage('${p.id}', ${i})"
+                  class="h-3 w-3 rounded-full transition ${i === 0 ? 'scale-110 bg-accent' : 'bg-white/40 hover:bg-white'}">
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        visual.innerHTML = `
+          <div class="aspect-[16/9] w-full overflow-hidden rounded-xl border border-line bg-card">${p.svg}</div>
+          ${p.isVideo ? `<p class="mt-3 text-xs text-muted">Tip: ${p.videoHint}</p>` : ''}
+        `;
+      }
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
