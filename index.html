@@ -614,11 +614,19 @@
       projectGrid.innerHTML = filteredProjects.map((p, idx) => `
         <article class="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-card transition hover:-translate-y-1 hover:border-neutral-600 hover:bg-cardHover" data-index="${idx}">
           <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-studio">
-            ${p.svg}
-            <span class="absolute left-3 top-3 rounded-full border border-line bg-studio/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-300">
-              ${p.tag}
-            </span>
-          </div>
+             ${p.youtubeId
+               ? `<img src="https://img.youtube.com/vi/${p.youtubeId}/hqdefault.jpg" alt="${p.title}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                  <div class="absolute inset-0 flex items-center justify-center bg-black/25 transition group-hover:bg-black/10">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-full bg-accent/90 shadow-lg">
+                      <svg class="ml-0.5 h-5 w-5 text-studio" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                  </div>`
+               : p.svg
+             }
+             <span class="absolute left-3 top-3 rounded-full border border-line bg-studio/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-300">
+               ${p.tag}
+             </span>
+           </div>
           <div class="flex flex-1 flex-col p-5">
             <span class="text-[10px] font-semibold uppercase tracking-widest text-accent">${p.category}</span>
             <h3 class="mt-1.5 font-display text-lg font-bold text-white transition group-hover:text-accent">${p.title}</h3>
