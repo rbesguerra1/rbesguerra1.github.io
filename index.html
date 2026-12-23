@@ -411,10 +411,11 @@
     const projects = [
       {
         id: 'pen-tool-timelapse',
-        title: 'Photoshop Pen Tool & Vector Digitizing',
+        title: 'From Layout to Printed Tote Bags',
         category: 'Behind the Design',
-        tag: 'VIDEO · 01:45',
+        tag: 'VIDEO · 01:26',
         isVideo: true,
+        youtubeId: 'hnjbc-6KJgE',
         summary: 'A sped-up screen recording showing how raw client sketches and low-res references are cleanly rebuilt using the Photoshop Pen Tool for crisp, scalable print and sublimation output.',
         tools: 'Adobe Photoshop, Pen Tool, Layer Masking',
         deliverables: 'Clean Print-Ready Vector Paths, 300 DPI Master File',
@@ -644,10 +645,25 @@
       document.getElementById('modalDeliverables').textContent = p.deliverables;
 
       const visual = document.getElementById('modalVisual');
-      visual.innerHTML = `
-        <div class="aspect-[16/9] w-full overflow-hidden rounded-xl border border-line bg-card">${p.svg}</div>
-        ${p.isVideo ? `<p class="mt-3 text-xs text-muted">Tip: ${p.videoHint}</p>` : ''}
-      `;
+        if (p.youtubeId) {
+         visual.innerHTML = `
+           <div class="aspect-[16/9] w-full overflow-hidden rounded-xl border border-line bg-black">
+             <iframe
+               class="h-full w-full"
+               src="https://www.youtube.com/embed/${p.youtubeId}?rel=0"
+               title="${p.title}"
+               frameborder="0"
+               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+               allowfullscreen>
+             </iframe>
+           </div>
+         `;
+       } else {
+         visual.innerHTML = `
+           <div class="aspect-[16/9] w-full overflow-hidden rounded-xl border border-line bg-card">${p.svg}</div>
+           ${p.isVideo ? `<p class="mt-3 text-xs text-muted">Tip: ${p.videoHint}</p>` : ''}
+         `;
+       }
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
