@@ -885,6 +885,31 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
     renderProjects('All');
+
+    function switchCardImage(projectId, imgIndex) {
+      const p = projects.find(item => item.id === projectId);
+      if (!p || !p.images || !p.images[imgIndex]) return;
+      const imgEl = document.getElementById(`card-img-${projectId}`);
+      const labelEl = document.getElementById(`card-label-${projectId}`);
+      if (imgEl) imgEl.src = p.images[imgIndex].src;
+      if (labelEl) labelEl.textContent = p.images[imgIndex].label;
+      document.querySelectorAll(`[data-card-dot="${projectId}"]`).forEach((dot, i) => {
+        dot.className = `h-2.5 w-2.5 rounded-full transition ${i === imgIndex ? 'scale-110 bg-accent' : 'bg-white/40 hover:bg-white'}`;
+      });
+    }
+
+    function switchModalImage(projectId, imgIndex) {
+      const p = projects.find(item => item.id === projectId);
+      if (!p || !p.images || !p.images[imgIndex]) return;
+      const imgEl = document.getElementById('modal-img-active');
+      const labelEl = document.getElementById('modal-img-label');
+      if (imgEl) imgEl.src = p.images[imgIndex].src;
+      if (labelEl) labelEl.textContent = p.images[imgIndex].label;
+      document.querySelectorAll('[data-modal-dot="true"]').forEach((dot, i) => {
+        dot.className = `h-3 w-3 rounded-full transition ${i === imgIndex ? 'scale-110 bg-accent' : 'bg-white/40 hover:bg-white'}`;
+      });
+    }
+
   </script>
 </body>
 </html>
